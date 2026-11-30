@@ -186,7 +186,8 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="tarka-menu-foot mt-8 flex flex-col gap-6 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-10">
+          {/* lg:max-w keeps this row (and its divider) clear of the dial on the right */}
+          <div className="tarka-menu-foot mt-8 flex flex-col gap-6 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between md:mt-10 lg:max-w-[640px]">
             <Link
               to="/quote"
               tabIndex={isOpen ? 0 : -1}

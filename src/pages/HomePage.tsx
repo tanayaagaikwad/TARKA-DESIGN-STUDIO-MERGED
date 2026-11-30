@@ -139,7 +139,7 @@ export default function HomePage() {
       </section>
 
       {/* THE WORLD BOARD — IN-HOUSE PUBLICATION */}
-      <section className="world-board bg-[#f5f7f6] text-[#101515] py-24 md:py-32 overflow-hidden">
+      <section className="journal-board bg-[#f5f7f6] text-[#101515] py-24 md:py-32 overflow-hidden">
 
         {/* EDITORIAL HEADER */}
         <Reveal className="wrap mb-12 md:mb-16">
@@ -193,12 +193,12 @@ export default function HomePage() {
           <Reveal delay={100} className="h-full">
             <Link
               to="/blog/prototype-before-present"
-              className="world-card group flex flex-col h-full bg-white overflow-hidden rounded-[1.6rem] md:rounded-[2rem] border border-black/[0.05] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_25px_65px_rgba(0,0,0,0.09)]"
+              className="journal-card group flex flex-col h-full bg-white overflow-hidden rounded-[1.6rem] md:rounded-[2rem] border border-black/[0.05] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_25px_65px_rgba(0,0,0,0.09)]"
             >
-              <div className="world-card-art relative aspect-[16/9] overflow-hidden bg-[#092c35]">
+              <div className="journal-card-art relative aspect-[16/9] overflow-hidden bg-[#eef3f2]">
                 <DrawingBoardAnimation />
 
-                <span className="absolute top-6 left-6 z-10 rounded-full border border-white/25 bg-black/20 backdrop-blur-md px-4 py-2 font-sans text-[9px] font-semibold tracking-[0.18em] text-white">
+                <span className="absolute top-6 left-6 z-10 rounded-full border border-black/10 bg-white/80 backdrop-blur-md px-4 py-2 font-sans text-[9px] font-semibold tracking-[0.18em] text-[#101515]">
                   FEATURED THOUGHT
                 </span>
               </div>
@@ -238,7 +238,7 @@ export default function HomePage() {
             <Reveal delay={180} className="flex-1">
               <Link
                 to="/blog/ai-video-utility"
-                className="world-card group flex flex-col h-full min-h-[280px] bg-white p-7 md:p-9 rounded-[1.6rem] md:rounded-[2rem] border border-black/[0.05] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(0,0,0,0.08)]"
+                className="journal-card group flex flex-col h-full min-h-[280px] bg-white p-7 md:p-9 rounded-[1.6rem] md:rounded-[2rem] border border-black/[0.05] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(0,0,0,0.08)]"
               >
                 <div className="flex items-center gap-3 font-sans text-[10px] font-semibold tracking-[0.13em] text-[var(--duck)] mb-7">
                   <span>ENGINEERING</span>
@@ -264,7 +264,7 @@ export default function HomePage() {
             <Reveal delay={260} className="flex-1">
               <Link
                 to="/blog/interface-nobody-asked-for"
-                className="world-card group flex flex-col h-full min-h-[280px] bg-white p-7 md:p-9 rounded-[1.6rem] md:rounded-[2rem] border border-black/[0.05] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(0,0,0,0.08)]"
+                className="journal-card group flex flex-col h-full min-h-[280px] bg-white p-7 md:p-9 rounded-[1.6rem] md:rounded-[2rem] border border-black/[0.05] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_55px_rgba(0,0,0,0.08)]"
               >
                 <div className="flex items-center gap-3 font-sans text-[10px] font-semibold tracking-[0.13em] text-[var(--duck)] mb-7">
                   <span>BRAND IDENTITY</span>

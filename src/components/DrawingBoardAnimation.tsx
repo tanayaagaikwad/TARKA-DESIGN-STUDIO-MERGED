@@ -1,47 +1,48 @@
+import './DrawingBoardAnimation.css';
 
 const orbitAngles = [0, 45, 90, 135, 180, 225, 270, 315];
 
 export default function DrawingBoardAnimation() {
   return (
     <div
-      className="drawing-board-art"
+      className="dba"
       role="img"
       aria-label="A revolving circular composition of orbital rings and teal and burgundy nodes"
     >
-      <div className="drawing-board-frame">
-        <span className="drawing-board-label drawing-board-label-top" aria-hidden="true">
+      <div className="dba-frame">
+        <span className="dba-label dba-label-top" aria-hidden="true">
           TARKA / IDEAS IN MOTION
         </span>
 
-        <span className="drawing-board-label drawing-board-label-bottom" aria-hidden="true">
+        <span className="dba-label dba-label-bottom" aria-hidden="true">
           DESIGN · THINK · BUILD
         </span>
 
-        <div className="world-orbit world-orbit-outer" aria-hidden="true">
-          <span className="orbit-node orbit-node-one" />
-          <span className="orbit-node orbit-node-two" />
+        <div className="dba-ring dba-ring-outer" aria-hidden="true">
+          <span className="dba-node dba-node-one" />
+          <span className="dba-node dba-node-two" />
         </div>
 
-        <div className="world-orbit world-orbit-middle" aria-hidden="true">
-          <span className="orbit-node orbit-node-three" />
-          <span className="orbit-node orbit-node-four" />
+        <div className="dba-ring dba-ring-middle" aria-hidden="true">
+          <span className="dba-node dba-node-three" />
+          <span className="dba-node dba-node-four" />
         </div>
 
-        <div className="world-orbit world-orbit-inner" aria-hidden="true">
+        <div className="dba-ring dba-ring-inner" aria-hidden="true">
           {orbitAngles.map((angle) => (
             <span
               key={angle}
-              className="orbit-spoke"
+              className="dba-spoke"
               style={{ transform: `rotate(${angle}deg)` }}
             >
-              <span className="orbit-spoke-node" />
+              <span className="dba-spoke-node" />
             </span>
           ))}
         </div>
 
-        <div className="world-orbit-core" aria-hidden="true">
-          <span className="world-core-ring" />
-          <span className="world-core-dot" />
+        <div className="dba-core" aria-hidden="true">
+          <span className="dba-core-ring" />
+          <span className="dba-core-dot" />
         </div>
       </div>
     </div>
