@@ -5,6 +5,7 @@ import { Project } from "../../../models/Project";
 import { requireUser } from "../../../lib/session";
 import {
   can,
+  isScope,
   PROJECT_SCOPE_IDS,
   SCOPES,
   type Scope,
@@ -124,6 +125,17 @@ export default async function ProjectsPage() {
                         },
                       )}
                     </td>
+                    <td>
+{isScope(project.domain) &&
+  PROJECT_SCOPE_IDS.includes(project.domain as Scope) &&
+  can(user, project.domain as Scope, "edit") && (    <Link
+      href={`/dashboard/projects/${project._id}`}
+      className="btn btn--sm"
+    >
+      Edit
+    </Link>
+  )}
+</td>
                   </tr>
                 ))}
               </tbody>
