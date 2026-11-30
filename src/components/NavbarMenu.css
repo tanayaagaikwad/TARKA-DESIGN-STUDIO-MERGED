@@ -1,0 +1,380 @@
+/* =========================================
+   Full-screen menu — light theme
+   Teal shutter sweep, staggered links with letter-roll hover,
+   rotating dial that shows the hovered link, outlined marquee.
+   Selectors start with #tarka-navigation-overlay so they win over
+   any older .tarka-menu-* rules left in marketing.css.
+========================================= */
+
+/* ---- Panel open / close ---- */
+#tarka-navigation-overlay {
+  background: #f7f9f8;
+  color: #101515;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+#tarka-navigation-overlay[aria-hidden="false"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  /* flips on while the shutter is covering the screen */
+  transition: opacity 0s linear 0.42s, visibility 0s linear 0.42s;
+}
+
+/* ---- Teal shutter ---- */
+.tarka-menu-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 491;
+  pointer-events: none;
+  background: var(--duck, #0a5c6e);
+  box-shadow: 0 -3px 0 #13b9c7;
+  transform: translateY(100%);
+  visibility: hidden;
+}
+.tarka-menu-shutter[data-open="true"] {
+  visibility: visible;
+  animation: tarka-shutter 0.9s cubic-bezier(0.77, 0, 0.18, 1) both;
+}
+@keyframes tarka-shutter {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(-100%); }
+}
+
+/* ---- Staggered entrance for everything inside the panel ---- */
+#tarka-navigation-overlay .tarka-menu-eyebrow,
+#tarka-navigation-overlay .tarka-menu-foot,
+#tarka-navigation-overlay .tarka-menu-link {
+  --d: 0s;
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d),
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d),
+    color 0.3s ease;
+}
+#tarka-navigation-overlay[aria-hidden="false"] .tarka-menu-eyebrow { --d: 0.5s; opacity: 1; transform: none; }
+#tarka-navigation-overlay[aria-hidden="false"] .tarka-menu-link    { --d: calc(0.58s + var(--i, 0) * 0.08s); opacity: 1; transform: none; }
+#tarka-navigation-overlay[aria-hidden="false"] .tarka-menu-foot    { --d: 0.95s; opacity: 1; transform: none; }
+
+/* ---- Links ---- */
+#tarka-navigation-overlay .tarka-menu-link {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.18rem 0;
+  color: #101515;
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(2.1rem, 3.6vw, 3.3rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  text-decoration: none;
+}
+#tarka-navigation-overlay .tarka-menu-link::after { display: none; }
+
+/* Other links dim while one is hovered or focused */
+#tarka-navigation-overlay .tarka-menu-list:has(.tarka-menu-link:hover) .tarka-menu-link:not(:hover),
+#tarka-navigation-overlay .tarka-menu-list:has(.tarka-menu-link:focus-visible) .tarka-menu-link:not(:focus-visible) {
+  color: rgba(16, 21, 21, 0.2);
+}
+
+.tarka-menu-link .mn {
+  margin-top: 0.75em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--duck, #0a5c6e);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tarka-menu-link:hover .mn,
+.tarka-menu-link:focus-visible .mn { transform: translateX(8px); }
+
+.tarka-menu-link .mw { display: inline-flex; }
+
+/* Letter roll: each character slides up and a teal copy slides in */
+.tarka-menu-link .mc {
+  position: relative;
+  display: inline-block;
+  height: 1.05em;
+  line-height: 1.05;
+  clip-path: inset(0 -0.2em 0 -0.2em);
+}
+.tarka-menu-link .mc > span,
+.tarka-menu-link .mc::after {
+  display: inline-block;
+  height: 1.05em;
+  transition: transform 0.55s cubic-bezier(0.77, 0, 0.18, 1);
+  transition-delay: calc(var(--c, 0) * 18ms);
+}
+.tarka-menu-link .mc::after {
+  content: attr(data-ch);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--duck, #0a5c6e);
+}
+.tarka-menu-link:hover .mc > span,
+.tarka-menu-link:focus-visible .mc > span,
+.tarka-menu-link:hover .mc::after,
+.tarka-menu-link:focus-visible .mc::after { transform: translateY(-100%); }
+
+/* Arrow that appears on hover */
+.tarka-menu-link .ma {
+  width: 0.36em;
+  height: 0.36em;
+  margin-top: 0.5em;
+  color: var(--duck, #0a5c6e);
+  opacity: 0;
+  transform: translate(-10px, 8px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tarka-menu-link:hover .ma,
+.tarka-menu-link:focus-visible .ma { opacity: 1; transform: translate(0, 0); }
+
+.tarka-menu-link:focus-visible {
+  outline: 2px solid var(--duck, #0a5c6e);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+/* ---- Dial (rotating rings + hovered link's number and note) ---- */
+.tarka-menu-orb {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: clamp(2rem, 5.8vw, 8rem);
+  width: clamp(280px, 22vw, 420px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.88);
+  transition: opacity 0.9s ease 0.7s, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s;
+}
+#tarka-navigation-overlay[aria-hidden="false"] .tarka-menu-orb {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+.tarka-menu-orb > span {
+  position: absolute;
+  border-radius: 50%;
+  transition: border-color 0.5s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tarka-menu-orb > span:nth-of-type(1) {
+  inset: 0;
+  border: 1px solid rgba(10, 92, 110, 0.38);
+}
+.tarka-menu-orb > span:nth-of-type(2) {
+  inset: 12%;
+  border: 1px dashed rgba(10, 92, 110, 0.4);
+  animation: tarka-orb-spin 60s linear infinite;
+}
+.tarka-menu-orb > span:nth-of-type(3) {
+  inset: 26%;
+  border: 1px solid rgba(10, 92, 110, 0.2);
+}
+.tarka-menu-orb[data-active="true"] > span:nth-of-type(1) {
+  border-color: rgba(10, 92, 110, 0.7);
+  transform: scale(1.03);
+}
+.tarka-menu-orb[data-active="true"] > span:nth-of-type(2) { animation-duration: 14s; }
+.tarka-menu-orb[data-active="true"] > span:nth-of-type(3) {
+  border-color: rgba(10, 92, 110, 0.5);
+  transform: scale(0.96);
+}
+.tarka-menu-orb > i {
+  position: absolute;
+  inset: 0;
+  animation: tarka-orb-spin 18s linear infinite reverse;
+}
+.tarka-menu-orb > i::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--duck, #0a5c6e);
+  box-shadow: 0 0 0 5px rgba(10, 92, 110, 0.12);
+}
+.tarka-menu-orb > i::after {
+  content: "";
+  position: absolute;
+  bottom: 12%;
+  left: 12%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #48090e;
+}
+@keyframes tarka-orb-spin { to { transform: rotate(360deg); } }
+
+.tarka-menu-dial {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 0.7rem;
+  justify-items: center;
+  padding: 0 27%;
+  text-align: center;
+  animation: tarka-dial-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tarka-menu-dial b {
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(3rem, 4.8vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--duck, #0a5c6e);
+}
+.tarka-menu-dial small {
+  font-size: clamp(0.7rem, 0.85vw, 0.82rem);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: rgba(16, 21, 21, 0.6);
+}
+@keyframes tarka-dial-in {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- Outlined marquee along the bottom ---- */
+.tarka-menu-marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.1em;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  white-space: pre;
+  opacity: 0;
+  transition: opacity 1s ease 0.9s;
+}
+#tarka-navigation-overlay[aria-hidden="false"] .tarka-menu-marquee { opacity: 1; }
+.tarka-menu-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: tarka-marquee 42s linear infinite;
+}
+.tarka-menu-marquee__track span {
+  font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(3rem, 4.6vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(10, 92, 110, 0.22);
+}
+@keyframes tarka-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---- Start a project button ---- */
+.tarka-menu-cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0.7rem 0.7rem 1.6rem;
+  border: 1px solid var(--duck, #0a5c6e);
+  border-radius: 999px;
+  overflow: hidden;
+  color: var(--duck, #0a5c6e);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  transition: color 0.4s ease;
+}
+.tarka-menu-cta__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--duck, #0a5c6e);
+  transform: translateY(101%);
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.tarka-menu-cta__icon {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: var(--duck, #0a5c6e);
+  color: #fff;
+  transition: background 0.4s ease, color 0.4s ease, transform 0.4s ease;
+}
+.tarka-menu-cta:hover,
+.tarka-menu-cta:focus-visible { color: #fff; }
+.tarka-menu-cta:hover .tarka-menu-cta__fill,
+.tarka-menu-cta:focus-visible .tarka-menu-cta__fill { transform: translateY(0); }
+.tarka-menu-cta:hover .tarka-menu-cta__icon,
+.tarka-menu-cta:focus-visible .tarka-menu-cta__icon {
+  background: #fff;
+  color: var(--duck, #0a5c6e);
+  transform: rotate(45deg);
+}
+
+/* ---- Social links ---- */
+#tarka-navigation-overlay .tarka-social-link {
+  position: relative;
+  color: rgba(16, 21, 21, 0.62);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+#tarka-navigation-overlay .tarka-social-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1px;
+  background: var(--duck, #0a5c6e);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#tarka-navigation-overlay .tarka-social-link:hover,
+#tarka-navigation-overlay .tarka-social-link:focus-visible {
+  color: var(--duck, #0a5c6e);
+  transform: none;
+}
+#tarka-navigation-overlay .tarka-social-link:hover::after,
+#tarka-navigation-overlay .tarka-social-link:focus-visible::after { transform: scaleX(1); }
+
+/* ---- Smaller screens: no dial ---- */
+@media (max-width: 1023px) {
+  .tarka-menu-orb { display: none; }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .tarka-menu-shutter { display: none; }
+  #tarka-navigation-overlay,
+  #tarka-navigation-overlay[aria-hidden="false"] { transition: none; }
+  #tarka-navigation-overlay .tarka-menu-eyebrow,
+  #tarka-navigation-overlay .tarka-menu-foot,
+  #tarka-navigation-overlay .tarka-menu-link,
+  .tarka-menu-orb,
+  .tarka-menu-marquee { transition: none; }
+  .tarka-menu-orb > span:nth-of-type(2),
+  .tarka-menu-orb > i,
+  .tarka-menu-marquee__track,
+  .tarka-menu-dial { animation: none; }
+}
